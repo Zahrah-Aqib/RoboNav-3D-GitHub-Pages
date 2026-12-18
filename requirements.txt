@@ -1,0 +1,6 @@
+# Streamlit Components v2 enables native page-level scroll interaction.
+streamlit>=1.56,<2
+matplotlib>=3.8,<4
+numpy>=1.26,<3
+pandas>=2.1,<3
+reportlab>=4,<5

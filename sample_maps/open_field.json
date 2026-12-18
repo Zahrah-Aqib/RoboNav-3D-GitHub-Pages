@@ -1,0 +1,13 @@
+{
+  "rows": 10,
+  "cols": 10,
+  "obstacles": [],
+  "start": {
+    "row": 5,
+    "col": 0
+  },
+  "goal": {
+    "row": 5,
+    "col": 9
+  }
+}

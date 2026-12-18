@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RoboNav-3D | Robot Navigation</title>
+  <style>html,body{margin:0;background:#030c18;color:#ecfbff;font-family:system-ui,sans-serif}#story-host{display:block}#loading{padding:2rem}a{color:#43f1f4}</style>
+</head>
+<body>
+  <!-- The original animated home is mounted in a shadow root, just as it was
+       in Streamlit Components v2. No Python download is needed for the Home. -->
+  <div id="story-host"></div>
+  <p id="loading" role="status">Loading RoboNav… <a href="./app.html">Open simulator</a></p>
+  <noscript>This website needs JavaScript to display the robot and run the Python simulator.</noscript>
+  <script type="module">
+    const links = {
+      Simulator: "Grid Simulator",
+      Experiments: "Experiment Lab",
+      "Algorithm Comparison": "Algorithm Comparison"
+    };
+    try {
+      const [html, css, module] = await Promise.all([
+        fetch("./home/story.html").then(r=>{if(!r.ok)throw Error("Home HTML unavailable");return r.text()}),
+        fetch("./home/story.css").then(r=>{if(!r.ok)throw Error("Home CSS unavailable");return r.text()}),
+        import("./home/story.js")
+      ]);
+      const root = document.getElementById("story-host").attachShadow({mode:"open"});
+      const style = document.createElement("style");
+      style.textContent = css;
+      root.append(style);
+      const template = document.createElement("template");
+      template.innerHTML = html;
+      root.append(template.content.cloneNode(true));
+      // Reuse the original component animation. Replace only the navigation
+      // trigger: instead of sending a Python event, open the static app page.
+      module.default({
+        parentElement: root,
+        setTriggerValue: (name,target) => {
+          if(name==="navigate" && links[target]){
+            location.href="./app.html?page="+encodeURIComponent(links[target]);
+          }
+        }
+      });
+      document.getElementById("loading").remove();
+    } catch(error) {
+      document.getElementById("loading").firstChild.textContent = "Could not load the animated Home. ";
+      console.error(error);
+    }
+  </script>
+</body>
+</html>
